@@ -229,10 +229,9 @@ async function main() {
   const json = JSON.stringify(out);
   writeFileSync(join(packageDir, "catalog.json"), json);
   writeFileSync(join(packageDir, "catalog.json.gz"), gzipSync(Buffer.from(json)));
-  for (const dir of [join(root, "data"), join(root, "public/data")]) {
-    mkdirSync(dir, { recursive: true });
-    writeFileSync(join(dir, "catalog.json"), json);
-  }
+  const dataDir = join(root, "data");
+  mkdirSync(dataDir, { recursive: true });
+  writeFileSync(join(dataDir, "catalog.json"), json);
 
   const byVendor = final.reduce((acc, e) => {
     acc[e.vendor] = (acc[e.vendor] || 0) + 1;

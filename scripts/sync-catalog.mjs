@@ -22,11 +22,10 @@ if (existsSync(gz)) {
 
 const gzBytes = existsSync(gz) ? readFileSync(gz) : null;
 
-for (const dir of [join(root, "data"), join(root, "public/data")]) {
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "catalog.json"), json);
-  if (gzBytes) writeFileSync(join(dir, "catalog.json.gz"), gzBytes);
-}
+const dataDir = join(root, "data");
+mkdirSync(dataDir, { recursive: true });
+writeFileSync(join(dataDir, "catalog.json"), json);
+if (gzBytes) writeFileSync(join(dataDir, "catalog.json.gz"), gzBytes);
 
 const catalog = JSON.parse(json);
 console.log(`Synced catalog (${catalog.count ?? catalog.entries?.length ?? "?"} entries)`);
